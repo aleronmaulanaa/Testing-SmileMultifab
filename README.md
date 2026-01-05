@@ -1,31 +1,32 @@
 # Testing-SmileMultifab 🚀
 
-Repository ini digunakan sebagai lingkungan pengujian (sandbox) untuk pengembangan dan pembenahan fitur **Absensi** pada aplikasi **Smile Multifab** milik Departemen IT PT Multi Fabrindo Gemilang.
+Repository ini merupakan lingkungan riset dan pengembangan (R&D) untuk fitur-fitur strategis aplikasi **Smile Multifab** milik Departemen IT PT Multi Fabrindo Gemilang. Fokus utama saat ini adalah penguatan modul Absensi dan sinkronisasi data lintas platform.
 
-## 📋 Fokus Pengembangan
-Berdasarkan hasil meeting tanggal 5 Januari 2026, fokus riset pada repository ini meliputi:
+## 📋 Notulensi Pengembangan (Update: 5 Januari 2026)
 
-1. **Geographic Location (Offline/Online):**
-   - Eksperimen pengambilan koordinat LatLng dalam kondisi perangkat *offline*.
-   - Optimasi akurasi lokasi menggunakan metode *online* sebagai fallback.
+Berdasarkan hasil meeting internal, berikut adalah poin-poin fitur yang sedang dalam tahap pengujian:
 
-2. **Geofencing & Radius Check:**
-   - Implementasi API untuk mendeteksi apakah pengguna berada di dalam atau di luar radius lokasi kerja yang ditentukan.
+### 1. Advanced Location & Security
+* **Offline Geolocation:** Riset pengambilan koordinat LatLng saat perangkat tidak memiliki akses internet (GPS Hardware).
+* **Geofencing:** Implementasi deteksi radius lokasi kerja (Inside/Outside) melalui koordinat yang ditentukan via API.
+* **Integrity Check:** Deteksi penggunaan *Mock Location* (Fake GPS) untuk mencegah kecurangan absensi.
 
-3. **Security (Mock Location Detection):**
-   - Pengembangan modul untuk mendeteksi penggunaan aplikasi Fake GPS (Mock Location) guna menjaga integritas data absensi.
+### 2. Synchronization & Local Storage (Offline-First)
+* **Local SQL Database:** Implementasi penyimpanan data absensi sementara ke database lokal (SQLite/Floor) saat offline.
+* **Auto-Sync:** Mekanisme pengunggahan data dari local storage ke server segera setelah koneksi internet tersedia.
 
-4. **Notification System:**
-   - Implementasi **Firebase Cloud Messaging (FCM)** untuk pengiriman push notification secara real-time ke perangkat pengguna.
+### 3. Communication & Camera
+* **Firebase Cloud Messaging (FCM):** Pengujian sistem push notification untuk pengingat absensi atau informasi perusahaan.
+* **QR Scan:** Integrasi kamera untuk pemindaian QR Code sebagai validasi tambahan saat presensi.
 
-5. **Legacy Support:**
-   - Penentuan dan pengujian kompatibilitas pada versi Android lama agar aplikasi tetap berjalan stabil di berbagai perangkat karyawan.
+### 4. Cross-Platform Testing (iOS & API)
+* **iOS CRUD Testing:** Uji coba fungsionalitas dasar Create, Read, Update, dan Delete (CRUD) dari perangkat iOS ke API pusat untuk memastikan kompatibilitas antar OS.
 
-## 🛠 Teknologi yang Digunakan
-- **Language:** Kotlin/Java (sesuaikan dengan proyekmu)
-- **Service:** Google Play Services Location API
-- **Cloud:** Firebase Cloud Messaging (FCM)
-- **Tools:** Android Studio
+## 🛠 Target Kompatibilitas
+* **Android:** Fokus pada optimasi untuk perangkat versi lama (Legacy Support). Target `minSdkVersion`: 21 (Android 5.0 Lollipop).
+* **iOS:** Testing integrasi API standar.
 
-## 📌 Catatan Penting
-Aplikasi ini merupakan bagian dari ekosistem manajemen perusahaan dan logistik terintegrasi PT Multi Fabrindo Gemilang.
+## 🗂 Struktur Project (Rencana)
+- `lib/features/attendance`: Modul lokasi, geofencing, dan QR Scan.
+- `lib/features/notifications`: Modul Firebase Cloud Messaging.
+- `lib/core/database`: Implementasi SQL Local Storage & Sinkronisasi.
