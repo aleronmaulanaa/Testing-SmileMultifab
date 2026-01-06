@@ -45,6 +45,11 @@ dependencies:
 
   # Camera & QR
   mobile_scanner: ^5.1.0
+  camera: ^0.11.0
+
+  # Maps & Navigation
+  flutter_map: ^6.0.0
+  latlong2: ^0.9.0
 
   # Messaging & API
   firebase_messaging: ^15.1.0
